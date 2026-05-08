@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RE'LENT. — Relentless Every Day</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font-family:'Arial Black',Arial,sans-serif}
+a{text-decoration:none}
+.banner{background:#fff;color:#000;text-align:center;padding:9px;font-size:10px;letter-spacing:3px;font-weight:900}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#0a0a0a;border-bottom:1px solid #222;position:sticky;top:0;z-index:99}
+.nav-logo{font-size:22px;font-weight:900;letter-spacing:3px;color:#fff;display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:#aaa;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.cart-btn{background:none;border:none;color:#fff;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase}
+.cart-badge{display:inline-block;background:#fff;color:#000;border-radius:50%;width:18px;height:18px;font-size:10px;text-align:center;line-height:18px;font-weight:900;margin-left:6px;vertical-align:middle}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.hero-left{padding:60px 50px;display:flex;flex-direction:column;justify-content:center}
+.hero-logo{font-size:52px;font-weight:900;letter-spacing:6px;line-height:1;margin-bottom:8px}
+.hero-tagline{font-size:11px;letter-spacing:6px;color:#888;margin-bottom:28px;text-transform:uppercase}
+.hero-desc{font-size:13px;color:#aaa;line-height:1.8;margin-bottom:28px;font-family:Arial,sans-serif;font-weight:400}
+.hero-slogan{font-size:11px;letter-spacing:3px;color:#fff;font-weight:900;margin-bottom:20px}
+.hero-cta{display:inline-block;background:#fff;color:#000;padding:14px 32px;font-size:11px;letter-spacing:3px;font-weight:900;cursor:pointer;border:none;transition:background .2s}
+.hero-cta:hover{background:#f0ead6}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111}
+.hero-panel{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:210px}
+.values{display:flex;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.val{flex:1;padding:24px 16px;text-align:center;border-right:1px solid #1a1a1a}
+.val:last-child{border-right:none}
+.val i{font-size:22px;color:#666;display:block;margin-bottom:6px}
+.val span{font-size:9px;letter-spacing:3px;color:#555;text-transform:uppercase}
+.section-label{padding:60px 40px 32px;text-align:center}
+.section-label p{font-size:11px;letter-spacing:6px;color:#555;text-transform:uppercase;margin-bottom:6px}
+.section-label h2{font-size:28px;font-weight:900;letter-spacing:2px}
+.collection-block{padding:0 40px 40px}
+.cat-label{font-size:10px;letter-spacing:4px;color:#666;text-transform:uppercase;border:1px solid #222;display:inline-block;padding:5px 12px;margin-bottom:20px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:40px}
+.product-card{background:#111;border:1px solid #1e1e1e;padding:20px 12px 14px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative}
+.product-card:hover{border-color:#444;background:#161616}
+.product-card:hover .product-add{opacity:1}
+.product-img{width:100%;height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.product-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:900;margin-bottom:3px;color:#ddd}
+.product-color{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase}
+.product-price{font-size:12px;color:#888;margin-top:6px}
+.product-add{position:absolute;bottom:10px;right:10px;background:#fff;color:#000;border:none;font-size:9px;font-weight:900;letter-spacing:1px;padding:5px 10px;cursor:pointer;opacity:0;transition:opacity .2s}
+.palette{background:#111;border-top:1px solid #1a1a1a;padding:40px;display:flex;gap:24px;align-items:center;justify-content:center}
+.swatch{text-align:center}
+.swatch-circle{width:44px;height:44px;border-radius:50%;border:1px solid #333;margin:0 auto 8px}
+.swatch span{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase;display:block}
+.cta-band{background:#0f0f0f;border-top:1px solid #1a1a1a;padding:50px 40px;text-align:center}
+.cta-band p{font-size:10px;letter-spacing:5px;color:#444;margin-bottom:16px;text-transform:uppercase}
+.cta-band h2{font-size:36px;font-weight:900;letter-spacing:4px;margin-bottom:12px}
+.cta-band small{font-size:12px;color:#555;letter-spacing:2px;display:block;margin-bottom:28px}
+footer{background:#0a0a0a;border-top:1px solid #1a1a1a;padding:40px;text-align:center}
+.footer-logo{font-size:28px;font-weight:900;letter-spacing:6px;margin-bottom:8px}
+.footer-tag{font-size:10px;letter-spacing:4px;color:#444;margin-bottom:24px;text-transform:uppercase}
+.footer-links{display:flex;justify-content:center;gap:24px;list-style:none;margin-bottom:24px}
+.footer-links a{color:#555;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.footer-copy{font-size:10px;color:#333;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;display:none}
+.overlay.show{display:block}
+.cart-drawer{position:fixed;right:-320px;top:0;width:300px;height:100%;background:#111;border-left:1px solid #222;z-index:200;transition:right .3s;padding:24px;overflow-y:auto}
+.cart-drawer.open{right:0}
+.cart-title{font-size:14px;letter-spacing:3px;font-weight:900;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.cart-close{background:none;border:none;color:#888;font-size:20px;cursor:pointer}
+.cart-empty{color:#555;font-size:12px;letter-spacing:2px;text-align:center;margin-top:60px}
+.cart-item{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #1e1e1e;align-items:center}
+.cart-item-name{font-size:11px;letter-spacing:1px;font-weight:900;margin-bottom:2px}
+.cart-item-sub{font-size:10px;color:#555;letter-spacing:1px}
+.cart-item-price{font-size:12px;color:#888;margin-top:4px}
+.cart-thumb{width:50px;height:50px;background:#1a1a1a;border:1px solid #2a2a2a;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-checkout{width:100%;background:#fff;color:#000;border:none;padding:14px;font-size:11px;letter-spacing:3px;font-weight:900;cursor:pointer;margin-top:20px;text-transform:uppercase}
+.cart-checkout:hover{background:#f0ead6}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:40px 24px}
+  .hero-logo{font-size:36px}
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  .collection-block{padding:0 20px 40px}
+  .section-label{padding:40px 20px 24px}
+  .values{flex-wrap:wrap}
+  .val{flex:1 1 33%}
+  .palette{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">FREE SHIPPING ON ORDERS OVER $75 — NO DAYS OFF. JUST RELENT.</div>
+
+<nav>
+  <div class="nav-logo">
+    <i class="ti ti-crown" style="font-size:16px;color:#aaa"></i>
+    RE'LENT.
+  </div>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#collections">Casual</a></li>
+    <li><a href="#collections">Athletic</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    CART<span class="cart-badge" id="cart-count">0</span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <i class="ti ti-crown" style="font-size:20px;color:#555"></i>
+    </div>
+    <div class="hero-logo">RE'LENT.</div>
+    <div class="hero-tagline">Relentless Every Day</div>
+    <p class="hero-desc">More than clothing — it's a mindset. Built for those who stay consistent when no one is watching. For the athletes, the grinders, the dreamers. We don't chase motivation, we build discipline.</p>
+    <div class="hero-slogan">NO DAYS OFF. JUST RELENT.</div>
+    <button class="hero-cta" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
+  </div>
+  <div class="hero-right">
+    <div class="hero-panel" style="background:#151515">
+      <div>
+        <i class="ti ti-shirt" style="font-size:52px;color:#2a2a2a;display:block;margin-bottom:8px"></i>
+        <div style="font-size:14px;font-weight:900;letter-spacing:3px;color:#444">RE'LENT.</div>
+        <div style="font-size:9px;color:#2a2a2a;letter-spacing:2px;margin-top:4px">HOODIE</div>
+      </div>
+    </div>
+    <div class="hero-panel" style="background:#23201a">
+      <div>
+        <div style="font-size:24px;font-weight:900;letter-spacing:2px;color:#c4b89a;line-height:1.2">DISCIPLINE<br>BUILDS<br>DESTINY</div>
+        <div style="font-size:9px;color:#6b6050;letter-spacing:3px;margin-top:10px">RE'LENT.</div>
+      </div>
+    </div>
+    <div class="hero-panel" style="background:#181818;grid-column:2;grid-row:1/3;min-height:420px">
+      <div>
+        <i class="ti ti-shirt" style="font-size:64px;color:#222;display:block;margin-bottom:12px"></i>
+        <div style="font-size:16px;font-weight:900;letter-spacing:4px;color:#333">RE'LENT.</div>
+        <div style="font-size:9px;color:#2a2a2a;letter-spacing:2px;margin-top:6px">PERFORMANCE TEE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="values">
+  <div class="val"><i class="ti ti-bolt"></i><span>Discipline</span></div>
+  <div class="val"><i class="ti ti-focus"></i><span>Focus</span></div>
+  <div class="val"><i class="ti ti-flame"></i><span>Perseverance</span></div>
+  <div class="val"><i class="ti ti-heart"></i><span>Faith</span></div>
+  <div class="val"><i class="ti ti-trending-up"></i><span>Growth</span></div>
+</div>
+
+<div id="collections">
+  <div class="section-label">
+    <p>Shop The</p>
+    <h2>COLLECTIONS</h2>
+  </div>
+
+  <div class="collection-block">
+    <div class="cat-label">Casual Wear</div>
+    <div class="products-grid" id="casual-grid"></div>
+
+    <div class="cat-label">Athletic Wear</div>
+    <div class="products-grid" id="athletic-grid"></div>
+  </div>
+</div>
+
+<div class="palette">
+  <div class="swatch"><div class="swatch-circle" style="background:#0a0a0a"></div><span>Black</span></div>
+  <div class="swatch"><div class="swatch-circle" style="background:#2a2a2a"></div><span>Charcoal</span></div>
+  <div class="swatch"><div class="swatch-circle" style="background:#d4c9a8"></div><span>Sand</span></div>
+  <div class="swatch"><div class="swatch-circle" style="background:#f5f5f0;border-color:#444"></div><span>White</span></div>
+</div>
+
+<div class="cta-band" id="about">
+  <p>The Standard</p>
+  <h2>THE STANDARD IS YOU.</h2>
+  <small>Built for those who never stop. Every rep. Every day.</small>
+  <button class="hero-cta" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">SHOP ALL COLLECTIONS →</button>
+</div>
+
+<footer>
+  <div class="footer-logo">RE'LENT.</div>
+  <div class="footer-tag">Relentless Every Day</div>
+  <ul class="footer-links">
+    <li><a href="#">Shipping</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Instagram</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 RE'LENT. All rights reserved.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart">
+  <div class="cart-title">
+    <span>YOUR BAG</span>
+    <button class="cart-close" onclick="closeCart()"><i class="ti ti-x"></i></button>
+  </div>
+  <div id="cart-items">
+    <div class="cart-empty">YOUR BAG IS EMPTY.<br><br>NO DAYS OFF — START SHOPPING.</div>
+  </div>
+  <button class="cart-checkout" id="checkout-btn" style="display:none">CHECKOUT →</button>
+</div>
+
+<script>
+const casual=[
+  {name:"RELENT. Hoodie",color:"Black",price:"$85",bg:"#151515"},
+  {name:"Forward Hoodie",color:"Cream",price:"$85",bg:"#2a2520"},
+  {name:"Minimal Tee",color:"Charcoal",price:"$42",bg:"#1e1e1e"},
+  {name:"Earned Tee",color:"Sand",price:"$42",bg:"#2a2520"},
+  {name:"RELENT. Sweatpants",color:"Black",price:"$72",bg:"#141414"},
+  {name:"RELENT. Cap",color:"Black",price:"$35",bg:"#121212"},
+];
+const athletic=[
+  {name:"Performance Compression",color:"Black",price:"$68",bg:"#101010"},
+  {name:"Performance Shorts",color:"Black",price:"$55",bg:"#131313"},
+  {name:"Performance Longsleeve",color:"Black",price:"$60",bg:"#111"},
+  {name:"Training Pants",color:"Black",price:"$72",bg:"#0f0f0f"},
+  {name:"Performance Tank",color:"Black",price:"$38",bg:"#121212"},
+];
+
+let cart=[];
+
+function renderProducts(data,gridId,collIdx){
+  const g=document.getElementById(gridId);
+  data.forEach((p,i)=>{
+    const d=document.createElement('div');
+    d.className='product-card';
+    d.innerHTML=`
+      <div class="product-img" style="background:${p.bg}">
+        <i class="ti ti-shirt" style="font-size:48px;color:#2a2a2a"></i>
+      </div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-color">${p.color}</div>
+      <div class="product-price">${p.price}</div>
+      <button class="product-add" onclick="addToCart(event,${i},${collIdx})">+ ADD</button>
+    `;
+    g.appendChild(d);
+  });
+}
+
+renderProducts(casual,'casual-grid',0);
+renderProducts(athletic,'athletic-grid',1);
+
+function addToCart(e,idx,coll){
+  e.stopPropagation();
+  const p=coll===0?casual[idx]:athletic[idx];
+  const ex=cart.find(c=>c.name===p.name);
+  if(ex){ex.qty++;}else{cart.push({...p,qty:1});}
+  updateCart();openCart();
+}
+
+function updateCart(){
+  const count=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  const el=document.getElementById('cart-items');
+  const btn=document.getElementById('checkout-btn');
+  if(!cart.length){
+    el.innerHTML='<div class="cart-empty">YOUR BAG IS EMPTY.<br><br>NO DAYS OFF — START SHOPPING.</div>';
+    btn.style.display='none';
+  }else{
+    el.innerHTML=cart.map(c=>`
+      <div class="cart-item">
+        <div class="cart-thumb"><i class="ti ti-shirt" style="font-size:20px;color:#333"></i></div>
+        <div style="flex:1">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-item-sub">${c.color} · Qty ${c.qty}</div>
+          <div class="cart-item-price">${c.price}</div>
+        </div>
+      </div>`).join('');
+    btn.style.display='block';
+  }
+}
+
+function toggleCart(){const d=document.getElementById('cart');d.classList.contains('open')?closeCart():openCart();}
+function openCart(){document.getElementById('cart').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeCart(){document.getElementById('cart').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+</script>
+</body>
+</html>
